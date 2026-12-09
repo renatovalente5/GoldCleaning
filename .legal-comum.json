@@ -1,7 +1,7 @@
 {
-  "versao": "1.1.5",
-  "instaladoEm": "2026-12-01",
-  "origem": "/Users/renatovalente/Websites/_ferramentas/legal-comum",
+  "versao": "1.1.7",
+  "instaladoEm": "2026-12-09",
+  "origem": "~/Websites/_ferramentas/legal-comum",
   "modo": "fragmentos do CLI colados com marcadores <!-- legal-comum:… --> (sem cópia da biblioteca)",
   "pecas": {
     "livro": ["index.html", "termos.html", "privacidade.html", "cookies.html", "404.html"],
