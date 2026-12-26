@@ -208,12 +208,15 @@ a:hover { color: var(--gold-bright); }
   border: none; cursor: pointer;
   box-shadow: 0 8px 26px rgba(212, 175, 55, .3);
   opacity: 0; visibility: hidden; transform: translateY(14px);
-  transition: opacity .25s ease, transform .25s ease, visibility 0s .25s;
+  transition: opacity .25s ease, transform .25s ease, translate .25s ease, visibility 0s .25s;
 }
 .to-top.is-visible {
   opacity: 1; visibility: visible; transform: none;
-  transition: opacity .25s ease, transform .25s ease, visibility 0s;
+  transition: opacity .25s ease, transform .25s ease, translate .25s ease, visibility 0s;
 }
+/* no fim da página, sobe para cima da faixa da R-Digital */
+.assinatura-rd-vista .to-top { translate: 0 -48px; }
+@media (max-width: 760px) { .assinatura-rd-vista .to-top { opacity: 0; visibility: hidden; } } /* no telemóvel tapava a última linha do rodapé */
 
 /* ---------- Secções ---------- */
 .section { padding: 72px 0; scroll-margin-top: 66px; }
@@ -446,8 +449,9 @@ html.js .gallery.is-collapsed li:nth-child(n+9) { display: none; }
 /* ---------- Footer (minimal) ---------- */
 .site-footer {
   background: #030303; border-top: 1px solid var(--hairline-soft);
-  padding: 44px 0 28px; font-size: .93rem;
+  padding: 44px 0 0; font-size: .93rem;
 }
+.assinatura-rd { margin-top: 28px; color: var(--muted); font-size: .85rem; }
 .site-footer a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--gold-bright); text-decoration: underline; }
 .site-footer__top {
@@ -591,3 +595,19 @@ html.js .gallery.is-collapsed li:nth-child(n+9) { display: none; }
   .footer-bottom { flex-direction: column; }
   .map-card__bar { flex-direction: column; align-items: flex-start; }
 }
+
+/* ——— assinatura-r-digital 1.2.0: vem de ~/Websites/_ferramentas/assinatura-r-digital; atualiza-se com o instalar.mjs de lá ——— */
+/* A cor e o tamanho das letras são os do «©» de cada site: dão-se em .assinatura-rd, na folha dele. O fundo é um véu por cima da cor do rodapé. */
+.assinatura-rd { display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); text-transform: none; white-space: nowrap; background: rgb(0 0 0 / .05); background: color-mix(in srgb, currentColor 9%, transparent); }
+.assinatura-rd--escuro { background: rgb(0 0 0 / .22); }
+.assinatura-rd--preto { background: rgb(255 255 255 / .08); }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao { display: inline-flex; align-items: baseline; column-gap: .5em; min-height: 48px; margin: 0; padding: 0 16px; color: inherit; font: inherit; line-height: 1.4; letter-spacing: inherit; text-decoration: none; }
+.assinatura-rd.assinatura-rd .assinatura-rd__logotipo { flex: none; width: 76.4px; height: 16px; margin: 15px 0 0; overflow: visible; color: inherit; }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao:focus-visible { outline-offset: -6px; }
+/* só no iPhone, posta pelo assinatura.js: a cor da faixa segue por trás da barra do Safari */
+.assinatura-rd { isolation: isolate; }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao { position: relative; z-index: 1; } /* as letras ficam por cima da tira */
+.assinatura-rd__tira { position: fixed; right: 0; bottom: 0; left: 0; height: 8px; visibility: hidden; pointer-events: none; }
+@media print { .assinatura-rd__tira { display: none; } }
+@media (hover: hover) { .assinatura-rd .assinatura-rd__ligacao:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; } }
+/* ——— fim da assinatura-r-digital ——— */
